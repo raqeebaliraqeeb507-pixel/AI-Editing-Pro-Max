@@ -10,7 +10,3 @@ class VideoTemplate {
     this.slotCount = 1,
   });
 }
-class TemplateRepository {
-  static const int pageSize = 10;
-  Future<List<VideoTemplate>> fetchPage({int page = 0, String? category, String? query}) async => [];
-}
