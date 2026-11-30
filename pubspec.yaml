@@ -14,7 +14,7 @@ dependencies:
   # FFmpeg: ffmpeg_kit_flutter was retired by its author in 2025.
   # Use a maintained community fork (e.g. ffmpeg_kit_flutter_new) or move
   # the render path to native AVFoundation / MediaCodec (see architecture notes).
-  ffmpeg_kit_flutter_new: ^1.0.0
+  ffmpeg_kit_flutter_new: ^3.0.0
   path_provider: ^2.1.3
   google_fonts: ^6.2.1
 flutter:
