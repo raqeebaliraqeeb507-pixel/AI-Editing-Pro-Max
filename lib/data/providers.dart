@@ -2,7 +2,6 @@ import 'models/template.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'models/export_grant.dart';
-import 'models/template.dart';
 import 'repositories/quota_repository.dart';
 import 'repositories/template_repository.dart';
 
