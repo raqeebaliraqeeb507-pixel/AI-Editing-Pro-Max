@@ -9,7 +9,7 @@ dependencies:
   flutter_riverpod: ^2.5.1
   supabase_flutter: ^2.5.6
   cached_network_image: ^3.4.0
-  google_mobile_ads: ^5.1.0        # rewarded + banner
+  google_mobile_ads: ^6.0.0
   purchases_flutter: ^8.0.0        # RevenueCat: monthly/yearly VIP
   # FFmpeg: ffmpeg_kit_flutter was retired by its author in 2025.
   # Use a maintained community fork (e.g. ffmpeg_kit_flutter_new) or move
