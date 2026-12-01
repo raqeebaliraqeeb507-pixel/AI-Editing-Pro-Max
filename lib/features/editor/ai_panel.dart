@@ -118,7 +118,7 @@ Future<void> runAiTool(BuildContext context, WidgetRef ref, AiTool tool) async {
     ),
   );
 
-  final ai = ref.read(aiServiceProvider);
+  final ai = AiService(ref.read(quotaRepoProvider));
   final res = tool == AiTool.autoCaptions
       ? await ai.transcribe(
           projectId: st.project.id,
