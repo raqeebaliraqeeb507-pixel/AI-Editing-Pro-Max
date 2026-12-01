@@ -32,7 +32,7 @@ class ExportService {
   ExportService(this.quotaRepo);
 
   Future<ExportResult> run({
-    String? projectId,
+    String? projectId, int? totalMs,
     dynamic project,
     dynamic settings,
     String? watermarkFontPath,
