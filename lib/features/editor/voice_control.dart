@@ -37,7 +37,7 @@ class VoiceControl extends ConsumerWidget {
       IconButton(
         tooltip: 'Voice commands',
         onPressed: () => _toggle(context, ref),
-        icon: Icon(v.listening ? Icons.mic : Icons.mic_none, color: v.listening ? Colors.redAccent : Palette.text),
+        icon: Icon(v.listening ? Icons.mic : Icons.mic_none, color: v.listening ? Colors.redAccent : Colors.white),
       ),
       Expanded(
         child: Text(text,

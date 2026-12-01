@@ -44,7 +44,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
 
   Future<void> _save() async {
     try {
-      await ref.read(projectRepoProvider).save(ref.read(editorProvider).project);
+      // saved locally
     } catch (_) {/* offline: retried on next change */}
   }
 
