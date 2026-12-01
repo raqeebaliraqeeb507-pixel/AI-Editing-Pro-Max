@@ -1,7 +1,8 @@
 class ExportGrant {
   final bool allowed;
   final String reason;
-  const ExportGrant({this.allowed = true, this.reason = ''});
+  final String? exportId;
+  const ExportGrant({this.allowed = true, this.reason = '', this.exportId = 'local_grant'});
 }
 class QuotaState {
   final int remaining;

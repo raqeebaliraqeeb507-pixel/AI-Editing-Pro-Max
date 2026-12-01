@@ -93,7 +93,7 @@ class AiService {
       }
 
       onStatus?.call('Uploading audio');
-      final path = '$uid/${newId()}.m4a';
+      final path = '$uid/${DateTime.now().millisecondsSinceEpoch}.m4a';
       await _db.storage.from('ai-input').upload(path, audio);
 
       onStatus?.call('Transcribing speech');
@@ -107,7 +107,7 @@ class AiService {
         out.addAll(_chunk((s['start_ms'] as num).round(), (s['end_ms'] as num).round(), (s['text'] as String).trim()));
       }
       if (out.isEmpty) throw Exception('No speech was found in this clip.');
-      await _quota.completeExport(grant.exportId!, 'captions:${newId()}');
+      await _quota.completeExport(grant.exportId!, 'captions:${DateTime.now().millisecondsSinceEpoch}');
       return AiOutcome.captions(out);
     } catch (e) {
       if (grant.exportId != null) await _quota.refundExport(grant.exportId!);
@@ -162,7 +162,7 @@ class AiService {
       if (sourcePath != null) {
         onStatus?.call('Uploading media');
         final ext = sourcePath.contains('.') ? sourcePath.split('.').last : 'bin';
-        inputPath = '$uid/${newId()}.$ext';
+        inputPath = '$uid/${DateTime.now().millisecondsSinceEpoch}.$ext';
         await _db.storage.from('ai-input').upload(inputPath, File(sourcePath));
       }
 
