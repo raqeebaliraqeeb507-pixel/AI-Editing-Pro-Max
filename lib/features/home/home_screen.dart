@@ -6,7 +6,6 @@ import '../../core/theme/app_theme.dart';
 import '../../data/models/template.dart';
 import '../../data/providers.dart';
 import '../export/export_sheet.dart';
-import 'widgets/banner_ad_slot.dart';
 import 'widgets/quota_chip.dart';
 import 'widgets/template_card.dart';
 
@@ -53,8 +52,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         backgroundColor: Palette.surface,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
         builder: (_) => ExportSheet(
-          onExport: () => Navigator.pop(context),
-          onWatchAd: () {/* RewardedAdController.show(...) */},
+          onExport: () {
+            Navigator.pop(context);
+            Navigator.of(context).pushNamed('/editor');
+          },
           onUpgrade: () => Navigator.of(context).pushNamed('/paywall'),
         ),
       );
@@ -140,7 +141,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: const SafeArea(child: Align(heightFactor: 1, child: BannerAdSlot())),
     );
   }
 }

@@ -3,18 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/providers.dart';
 
-/// Shown before export. Tells the user exactly what this export costs and
-/// offers the two ways out when quota is empty: watch an ad, or go VIP.
+/// Shown before export. Tells the user what this export costs and offers VIP
+/// when the free exports are used up.
 class ExportSheet extends ConsumerWidget {
   final VoidCallback onExport;
-  final VoidCallback onWatchAd;
   final VoidCallback onUpgrade;
-  const ExportSheet({
-    super.key,
-    required this.onExport,
-    required this.onWatchAd,
-    required this.onUpgrade,
-  });
+  const ExportSheet({super.key, required this.onExport, required this.onUpgrade});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,8 +17,7 @@ class ExportSheet extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
       child: quota.when(
         loading: () => const SizedBox(height: 120, child: Center(child: CircularProgressIndicator())),
-        error: (e, _) => Text('Could not load your exports. Check your connection and try again.',
-            style: Theme.of(context).textTheme.bodyMedium),
+        error: (e, _) => const Text('Could not load your exports. Check your connection and try again.'),
         data: (q) {
           final String title = q.isVip
               ? 'Export without watermark'
@@ -36,7 +29,7 @@ class ExportSheet extends ConsumerWidget {
               : q.canExport
                   ? '${q.totalRemaining} free export${q.totalRemaining == 1 ? '' : 's'} left. '
                       'Free exports include a small "Raqeeb Edited Editors" mark.'
-                  : 'Watch a short ad for one more export, or go VIP for unlimited exports without the watermark.';
+                  : 'Go VIP for unlimited exports without the watermark.';
           return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,20 +43,23 @@ class ExportSheet extends ConsumerWidget {
                     onPressed: onExport,
                     style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                     child: const Text('Export')),
-              if (!q.canExport)
-                FilledButton(
-                    onPressed: onWatchAd,
-                    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                    child: const Text('Watch ad for 1 export')),
               if (!q.isVip) ...[
                 const SizedBox(height: 10),
-                OutlinedButton(
-                    onPressed: onUpgrade,
-                    style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(50),
-                        foregroundColor: Palette.amber,
-                        side: const BorderSide(color: Palette.amber)),
-                    child: const Text('Go VIP: no ads, no watermark')),
+                q.canExport
+                    ? OutlinedButton(
+                        onPressed: onUpgrade,
+                        style: OutlinedButton.styleFrom(
+                            minimumSize: const Size.fromHeight(50),
+                            foregroundColor: Palette.amber,
+                            side: const BorderSide(color: Palette.amber)),
+                        child: const Text('Go VIP: no watermark'))
+                    : FilledButton(
+                        onPressed: onUpgrade,
+                        style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(50),
+                            backgroundColor: Palette.amber,
+                            foregroundColor: Colors.black),
+                        child: const Text('Go VIP')),
               ],
             ],
           );

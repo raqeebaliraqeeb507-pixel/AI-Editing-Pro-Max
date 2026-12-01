@@ -1,0 +1,62 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to attach the APK to a GitHub Release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # The repo only needs lib/, assets/, pubspec.yaml. The android/ folder is
+      # generated here so you never have to touch Gradle files from Termux.
+      - name: Generate Android project
+        run: |
+          if [ ! -d android ]; then
+            mkdir -p /tmp/keep && cp -r lib /tmp/keep/lib && cp pubspec.yaml /tmp/keep/pubspec.yaml
+            flutter create --org com.raqeeb --project-name ai_editing_pro_max --platforms=android .
+            rm -rf lib && cp -r /tmp/keep/lib lib && cp /tmp/keep/pubspec.yaml pubspec.yaml
+            rm -rf test
+          fi
+
+      - name: Patch Android (minSdk, permissions, strip any AdMob leftovers)
+        run: bash tools/patch_android.sh
+
+      - run: flutter pub get
+
+      - name: Build release APK
+        run: |
+          flutter build apk --release --no-shrink \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=REVENUECAT_ANDROID_KEY=${{ secrets.REVENUECAT_ANDROID_KEY }}
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-editing-pro-max-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish APK as a GitHub Release (direct download link)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Build ${{ github.run_number }}
+          files: build/app/outputs/flutter-apk/app-release.apk
