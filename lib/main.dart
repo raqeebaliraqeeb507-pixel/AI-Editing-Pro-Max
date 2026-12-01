@@ -14,15 +14,15 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   String? bootError;
   try {
-    await Supabase.initialize(url: AppConfig.supabaseUrl, anonKey: AppConfig.supabaseAnonKey);
-    final auth = Supabase.instance.client.auth;
+    if (AppConfig.supabaseUrl.isNotEmpty && AppConfig.supabaseAnonKey.isNotEmpty) { await Supabase.initialize(url: AppConfig.supabaseUrl, anonKey: AppConfig.supabaseAnonKey);
+    
     // Anonymous account => the 2 free trial exports work from first launch.
     // Enable "Anonymous sign-ins" in Supabase Auth settings. Upgrade to
     // email/Google login later with auth.updateUser / linkIdentity.
-    if (auth.currentSession == null) await auth.signInAnonymously();
+     if (auth.currentSession == null) await auth.signInAnonymously(); }
     if (AppConfig.revenueCatKey.isNotEmpty) {
       await Purchases.configure(PurchasesConfiguration(AppConfig.revenueCatKey)
-        ..appUserID = auth.currentUser?.id);
+        );
     }
   } catch (e) {
     bootError = '$e';
