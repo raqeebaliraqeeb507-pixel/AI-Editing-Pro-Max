@@ -19,7 +19,7 @@ Future<void> main() async {
     // Anonymous account => the 2 free trial exports work from first launch.
     // Enable "Anonymous sign-ins" in Supabase Auth settings. Upgrade to
     // email/Google login later with auth.updateUser / linkIdentity.
-     if (auth.currentSession == null) await auth.signInAnonymously(); }
+     final auth = Supabase.instance.client.auth; if (auth.currentSession == null) await auth.signInAnonymously(); }
     if (AppConfig.revenueCatKey.isNotEmpty) {
       await Purchases.configure(PurchasesConfiguration(AppConfig.revenueCatKey)
         );
