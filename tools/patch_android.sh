@@ -34,3 +34,39 @@ grep -q 'android.speech.RecognitionService' "$MANIFEST" || sed -i 's|<applicatio
 echo "Android project patched."
 if grep -qi "gms.ads" "$MANIFEST"; then echo "WARNING: AdMob entry still in manifest" >&2; exit 1; fi
 grep -n "minSdk" android/app/build.gradle* || true
+
+# Force compileSdk 36 across app and all subprojects (fixes file_picker AAR error)
+for f in android/app/build.gradle android/app/build.gradle.kts; do
+  if [ -f "$f" ]; then
+    sed -i 's/compileSdk[[:space:]]*=[[:space:]]*flutter\.compileSdkVersion/compileSdk = 36/g' "$f"
+    sed -i 's/compileSdkVersion[[:space:]]*flutter\.compileSdkVersion/compileSdkVersion 36/g' "$f"
+  fi
+done
+
+if [ -f "android/build.gradle" ]; then
+  cat << 'GRADLE' >> android/build.gradle
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty('android')) {
+            project.android {
+                compileSdkVersion 36
+            }
+        }
+    }
+}
+GRADLE
+fi
+
+if [ -f "android/build.gradle.kts" ]; then
+  cat << 'KTS' >> android/build.gradle.kts
+subprojects {
+    afterEvaluate {
+        if (extensions.findByName("android") != null) {
+            configure<com.android.build.gradle.BaseExtension> {
+                compileSdkVersion(36)
+            }
+        }
+    }
+}
+KTS
+fi
