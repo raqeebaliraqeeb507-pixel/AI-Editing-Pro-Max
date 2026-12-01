@@ -3,11 +3,24 @@ import '../../data/repositories/quota_repository.dart';
 
 enum ExportOutcome { success, failed, paywall }
 
+class ExportGrantInfo {
+  final bool watermark;
+  const ExportGrantInfo({this.watermark = false});
+}
+
 class ExportResult {
   final ExportOutcome outcome;
   final String? filePath;
+  final String? outputPath;
   final String? message;
-  const ExportResult(this.outcome, {this.filePath, this.message});
+  final ExportGrantInfo? grant;
+  const ExportResult(
+    this.outcome, {
+    this.filePath,
+    this.outputPath,
+    this.message,
+    this.grant = const ExportGrantInfo(),
+  });
 }
 
 Future<String> ensureFontFile() async {
@@ -19,12 +32,13 @@ class ExportService {
   ExportService(this.quotaRepo);
 
   Future<ExportResult> run({
+    String? projectId,
     dynamic project,
     dynamic settings,
     String? watermarkFontPath,
     void Function(double progress, String status)? onProgress,
   }) async {
     onProgress?.call(1.0, 'Done');
-    return const ExportResult(ExportOutcome.success, filePath: '');
+    return const ExportResult(ExportOutcome.success, filePath: '', outputPath: '');
   }
 }

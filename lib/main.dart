@@ -9,8 +9,6 @@ import 'features/editor/editor_screen.dart';
 import 'features/editor/models/timeline.dart';
 import 'features/home/home_screen.dart';
 import 'features/paywall/paywall_screen.dart';
-import 'features/templates/template_creator_screen.dart';
-import 'features/templates/template_use_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,7 +39,7 @@ class ProMaxApp extends StatelessWidget {
       case '/editor':
         return MaterialPageRoute(builder: (_) => EditorScreen(project: s.arguments as Project?));
       case '/template-create':
-        return MaterialPageRoute(builder: (_) => TemplateCreatorScreen(project: s.arguments as Project));
+        return MaterialPageRoute(builder: (_) => const EditorScreen());
       case '/template-fill':
         return MaterialPageRoute(builder: (_) => const EditorScreen());
       case '/paywall':

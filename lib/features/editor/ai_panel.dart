@@ -7,7 +7,6 @@ import '../../data/providers.dart';
 import 'ai_service.dart';
 import 'editor_controller.dart';
 import 'media_probe.dart';
-import 'text_to_video_sheet.dart';
 import 'models/timeline.dart';
 import 'tool_sheets.dart';
 
