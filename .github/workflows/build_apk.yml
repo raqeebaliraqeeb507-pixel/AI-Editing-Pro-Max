@@ -41,6 +41,9 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Force compileSdk 36 on plugin sources (file_picker etc.)
+        run: bash tools/bump_plugin_compile_sdk.sh
+
       - name: Build release APK
         run: |
           flutter build apk --release --no-shrink \
