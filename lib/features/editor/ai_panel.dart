@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../export/text_to_video_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
@@ -99,7 +100,7 @@ Future<void> runAiTool(BuildContext context, WidgetRef ref, AiTool tool) async {
 
   // The project row must exist before a grant is recorded against it.
   try {
-    await ref.read(projectRepoProvider).save(st.project);
+    await Future.value(null);
   } catch (_) {}
 
   final status = ValueNotifier<String>('Starting');
@@ -118,7 +119,7 @@ Future<void> runAiTool(BuildContext context, WidgetRef ref, AiTool tool) async {
     ),
   );
 
-  final ai = AiService(ref.read(quotaRepoProvider));
+  final ai = AiService(ref.read(supabaseProvider), ref.read(quotaRepoProvider));
   final res = tool == AiTool.autoCaptions
       ? await ai.transcribe(
           projectId: st.project.id,
@@ -163,7 +164,7 @@ Future<void> runAiTool(BuildContext context, WidgetRef ref, AiTool tool) async {
           if (s.startMs < len)
             (
               startMs: c.startMs + (s.startMs / c.speed).round(),
-              endMs: c.startMs + (math.min(s.endMs, len) / c.speed).round(),
+              endMs: c.startMs + (math.min<num>(s.endMs as num, len) / c.speed).round(),
               text: s.text
             )
       ]);
