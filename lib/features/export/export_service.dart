@@ -32,13 +32,15 @@ class ExportService {
   ExportService(this.quotaRepo);
 
   Future<ExportResult> run({
-    String? projectId, int? totalMs,
+    String? projectId,
+    int? totalMs,
     dynamic project,
     dynamic settings,
     String? watermarkFontPath,
-    void Function(double progress, String status)? onProgress,
+    void Function(double progress)? onProgress,
+    dynamic Function(bool watermark, String outputPath)? buildArgs,
   }) async {
-    onProgress?.call(1.0, 'Done');
+    onProgress?.call(1.0);
     return const ExportResult(ExportOutcome.success, filePath: '', outputPath: '');
   }
 }
