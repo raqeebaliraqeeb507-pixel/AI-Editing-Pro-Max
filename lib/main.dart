@@ -43,7 +43,7 @@ class ProMaxApp extends StatelessWidget {
       case '/template-create':
         return MaterialPageRoute(builder: (_) => TemplateCreatorScreen(project: s.arguments as Project));
       case '/template-fill':
-        return MaterialPageRoute(builder: (_) => TemplateUseScreen(template: s.arguments as VideoTemplate));
+        return MaterialPageRoute(builder: (_) => const EditorScreen());
       case '/paywall':
         return MaterialPageRoute(fullscreenDialog: true, builder: (_) => const PaywallScreen());
     }

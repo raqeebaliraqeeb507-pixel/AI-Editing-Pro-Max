@@ -1,5 +1,4 @@
 import 'voice_control.dart';
-import '../../export/export_service.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,7 +7,6 @@ import '../../core/theme/app_theme.dart';
 import '../../data/providers.dart';
 import '../export/export_service.dart';
 import '../export/export_sheet.dart';
-import '../voice/voice_control.dart';
 import 'ai_panel.dart';
 import 'editor_controller.dart';
 import 'models/timeline.dart';
