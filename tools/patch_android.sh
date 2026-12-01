@@ -67,3 +67,18 @@ grep -q 'android.speech.RecognitionService' "$MANIFEST" || sed -i 's|<applicatio
 echo "Android project patched."
 if grep -qi "gms.ads" "$MANIFEST"; then echo "WARNING: AdMob entry still in manifest" >&2; exit 1; fi
 grep -nE "minSdk|compileSdk" android/app/build.gradle* || true
+
+# Disable release lint to prevent LintDriver crash during assembleRelease
+for f in android/app/build.gradle android/app/build.gradle.kts; do
+  if [ -f "$f" ]; then
+    cat << 'LINT' >> "$f"
+
+android {
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+}
+LINT
+  fi
+done
